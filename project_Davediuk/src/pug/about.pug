@@ -1,0 +1,63 @@
+extends layout.pug
+
+block vars
+  - var active = 'about'
+  - var pageTitle = 'Про дует'
+  - var pageDescription = 'Біографія дуету Kai Angel & 9mice, історія лейбла Viperr та афіша концертів.'
+
+block content
+  section.page-head
+    .container
+      h1 Про дует
+      p Два виконавці, один лейбл і спільний звук.
+  section.section
+    .container
+      article
+        h2 Біографія
+        p.intro Kai Angel та 9mice — російські репери, які записують музику на незалежному лейблі Viperr. Спільна робота почалася з мініальбому HEAVY METAL, а у вересні 2024 року дует випустив перший повноформатний спільний альбом Heavy Metal 2.
+        h3 Історія Viperr
+        ul
+          li Лейбл Viperr
+            ul
+              li Незалежна творча спільнота та лейбл виконавців
+              li Видає спільні й сольні роботи Kai Angel та 9mice
+          li Ключові релізи дуету
+            ul
+              li HEAVY METAL — мініальбом
+              li Heavy Metal 2 — альбом із 21 треком
+      section.mt-3
+        h2 Афіша концертів
+        .table-wrap
+          table.table
+            caption Афіша концертів / туру 
+            thead
+              tr
+                th(rowspan="2" scope="col") Дата
+                th(colspan="2" scope="colgroup") Локація
+                th(rowspan="2" scope="col") Квитки
+              tr
+                th(scope="col") Місто
+                th(scope="col") Майданчик
+            tbody
+              tr
+                th(scope="row") Дата 1 (TBA)
+                td(rowspan="2") Місто A
+                td Клуб 1
+                td В продажу
+              tr
+                th(scope="row") Дата 2 (TBA)
+                td Клуб 2
+                td Лишилось мало
+              tr
+                th(scope="row") Дата 3 (TBA)
+                td Місто B
+                td Арена
+                td Розпродано
+              tr
+                th(scope="row") Дата 4 (TBA)
+                td Місто C
+                td Open-air
+                td Скоро в продажу
+            tfoot
+              tr
+                td(colspan="4") Статуси квитків умовні.

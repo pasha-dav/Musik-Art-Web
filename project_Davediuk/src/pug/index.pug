@@ -1,0 +1,59 @@
+extends layout.pug
+
+block vars
+  - var active = 'index'
+  - var pageTitle = 'Головна'
+  - var pageDescription = 'Kai Angel & 9mice: музичний дует лейбла Viperr. Релізи, дискографія та афіша концертів.'
+
+block content
+  section.hero
+    .hero__content
+      p.badge Новий реліз і концерти
+      h1 Kai Angel &amp; 9mice
+      p.hero__lead Музичний дует лейбла Viperr. Важкі біти, хромований звук і спільні альбоми.
+      .hero__actions
+        a.btn(href="gallery.html") Слухати музику
+        a.btn.btn--ghost(href="about.html") Афіша концертів
+
+  section.section
+    .container
+      h2 Останні релізи
+      -
+        var featured = [
+          {img: 'img/heavy-metal-2.png', alt: ' обкладинка у хромових кільцях', title: 'Heavy Metal 2', text: 'Перший повноформатний спільний альбом дуету: 21 трек, вересень 2024.', price: 'Альбом'},
+          {img: 'img/heavy-metal.png', alt: ' обкладинка з хромовими шипами', title: 'Heavy Metal', text: 'Спільний мініальбом, з якого почалася велика співпраця.', price: 'EP'},
+          {img: 'img/lipstick.png', alt: ' обкладинка з червоною смугою', title: 'Lipstick', text: 'Реліз із дискографії дуету.', price: 'Реліз'}
+        ]
+      .grid
+        each item in featured
+          +card(item)
+
+  section.section.section--alt
+    .container.split
+      article
+        h2 Про звучання
+        p.intro Kai Angel та 9mice працюють під крилом незалежного лейбла Viperr. Їхня музика — це щільні біти, експерименти зі стилями та щирі тексти, які легко впізнати з перших секунд.
+        h3 Дискографія коротко
+        ul
+          li Спільні роботи
+            ul
+              li Heavy Metal (EP)
+              li Heavy Metal 2 (альбом)
+          li Сольні альбоми Kai Angel
+            ul
+              li Shh…
+              li Shh!
+        h3 Як стежити за дуетом
+        ol
+          li Послухайте релізи на стрімінгових платформах.
+          li Перегляньте афішу на сторінці «Про дует».
+          li Надішліть заявку на букінг чи мерч у розділі «Букінг».
+      aside.aside
+        h2.aside__title Слухати онлайн
+        ul.links
+          li
+            a(href="https://open.spotify.com/search/Kai%20Angel%209mice" target="_blank" rel="noopener noreferrer") Spotify
+          li
+            a(href="https://soundcloud.com/search?q=Kai%20Angel%209mice" target="_blank" rel="noopener noreferrer") SoundCloud
+          li
+            a(href="https://www.youtube.com/results?search_query=Kai+Angel+9mice" target="_blank" rel="noopener noreferrer") YouTube

@@ -1,0 +1,31 @@
+@use 'sass:map';
+@use 'variables' as v;
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin breakpoint($name) {
+  $width: map.get(v.$breakpoints, $name);
+  @if $width {
+    @media (min-width: $width) {
+      @content;
+    }
+  } @else {
+    @error 'Невідома точка адаптивності: #{$name}';
+  }
+}
+
+@mixin card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: v.$radius;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+@mixin transition($prop: all) {
+  transition: $prop v.$transition-time ease;
+}

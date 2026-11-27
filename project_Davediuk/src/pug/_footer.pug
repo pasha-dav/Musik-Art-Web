@@ -1,0 +1,7 @@
+footer.footer
+  .footer__inner.container
+    p.footer__copy © #{year} Навчальний фан-проєкт Kai Angel & 9mice. Автор: Даведюк Павло, група 217.
+    nav.footer__nav(aria-label="Навігація у підвалі")
+      ul.nav__list
+        each item in menu
+          +nav-item(item.url, item.label, false)

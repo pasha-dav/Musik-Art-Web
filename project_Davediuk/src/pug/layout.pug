@@ -1,0 +1,23 @@
+block vars
+include _mixins.pug
+- var year = new Date().getFullYear()
+- var menu = [{id: 'index', url: 'index.html', label: 'Головна'}, {id: 'about', url: 'about.html', label: 'Про дует'}, {id: 'gallery', url: 'gallery.html', label: 'Музика'}, {id: 'contact', url: 'contact.html', label: 'Букінг'}]
+- var pageTitle = typeof pageTitle !== 'undefined' ? pageTitle : 'Головна'
+- var pageDescription = typeof pageDescription !== 'undefined' ? pageDescription : 'Kai Angel & 9mice — музичний дует лейбла Viperr: релізи, дискографія та афіша концертів.'
+doctype html
+html(lang="uk")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    meta(name="description" content=pageDescription)
+    meta(name="keywords" content="Kai Angel, 9mice, Viperr, дует, афіша концертів, дискографія, мерч")
+    meta(name="author" content="Даведюк Павло, група 217")
+    title #{pageTitle} — Kai Angel & 9mice
+    link(rel="icon" type="image/svg+xml" href="img/logo.png")
+    link(rel="stylesheet" href="css/style.css")
+    block head
+  body
+    include _header.pug
+    main#main.main
+      block content
+    include _footer.pug

@@ -1,0 +1,9 @@
+header.header
+  .header__inner.container
+    a.logo(href="index.html")
+      img.logo__img(src="img/logo.png" alt="" width="36" height="36")
+      span.logo__text Kai Angel & 9mice
+    nav.nav(aria-label="Головна навігація")
+      ul.nav__list
+        each item in menu
+          +nav-item(item.url, item.label, item.id === active)

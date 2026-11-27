@@ -1,0 +1,55 @@
+extends layout.pug
+
+block vars
+  - var active = 'contact'
+  - var pageTitle = 'Букінг та мерч'
+  - var pageDescription = 'Форма заявки на букінг концерту, співпрацю або замовлення мерчу Kai Angel & 9mice.'
+
+block content
+  section.page-head
+    .container
+      h1 Букінг та мерч
+      p Заявка на концерт, співпрацю або замовлення мерчу.
+  section.section
+    .container.split
+      article
+        h2 Форма заявки
+        form.form(action="#" method="post" enctype="multipart/form-data")
+          fieldset.form__group
+            legend Контактні дані
+            +form-field('name', 'Ім’я та прізвище', 'text', {required: true, pattern: '[A-Za-zА-Яа-яІіЇїЄєҐґ’ ]{2,50}', title: 'Лише літери, від 2 до 50 символів', placeholder: 'Павло Даведюк'})
+            +form-field('email', 'Електронна пошта', 'email', {required: true, placeholder: 'name@example.com'})
+            +form-field('phone', 'Телефон', 'tel', {required: true, pattern: '[0-9 +]{10,16}', title: 'Від 10 до 16 символів: цифри, пробіл або знак +', placeholder: '+380 50 123 4567'})
+          fieldset.form__group
+            legend Ваша заявка
+            +form-field('topic', 'Тип заявки', 'select', {required: true, options: ['Замовлення мерчу', 'Букінг концерту', 'Співпраця', 'Інше']})
+            +form-field('message', 'Деталі', 'textarea', {required: true, minlength: 10, placeholder: 'Опишіть замовлення мерчу (розмір, кількість) або подію (дата, місто, майданчик)'})
+            +form-field('attachment', 'Прикріпити файл (необов’язково)', 'file', {accept: 'image/*,.pdf'})
+          fieldset.form__group
+            legend Як з вами зв’язатися?
+            .choices
+              each way, i in ['Телефон', 'Email', 'Telegram']
+                label.choice
+                  input(type="radio" name="contact-way" value=way required=(i === 0) checked=(i === 0))
+                  span= way
+          fieldset.form__group
+            legend Згода
+            label.choice
+              input(type="checkbox" name="consent" value="yes" required)
+              span Погоджуюся на обробку персональних даних
+          .form__actions
+            button.btn(type="submit") Надіслати заявку
+            button.btn.btn--ghost(type="reset") Очистити
+      aside.aside
+        h2.aside__title Контакти
+        p Це навчальний проєкт, тому контакти умовні.
+        p Букінг: booking@example.com
+        p Мерч: merch@example.com
+        h3 Слухати онлайн
+        ul.links
+          li
+            a(href="https://open.spotify.com/search/Kai%20Angel%209mice" target="_blank" rel="noopener noreferrer") Spotify
+          li
+            a(href="https://soundcloud.com/search?q=Kai%20Angel%209mice" target="_blank" rel="noopener noreferrer") SoundCloud
+          li
+            a(href="https://www.youtube.com/results?search_query=Kai+Angel+9mice" target="_blank" rel="noopener noreferrer") YouTube

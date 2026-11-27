@@ -1,0 +1,105 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.container {
+  width: 100%;
+  max-width: v.$container-width;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+// шапка
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  color: #fff;
+  background: var(--c-primary-dark);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    gap: 0.25rem 1.5rem;
+    min-height: var(--header-h);
+
+    @include m.breakpoint(md) {
+      justify-content: space-between;
+    }
+  }
+}
+
+.nav {
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.main {
+  min-height: calc(100vh - var(--header-h));
+}
+
+.section {
+  padding: clamp(2rem, 6vw, 4rem) 0;
+
+  &--alt {
+    background: var(--c-surface);
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+
+.split {
+  display: grid;
+  gap: 2rem;
+
+  @include m.breakpoint(md) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.page-head {
+  padding: clamp(2rem, 6vw, 3.5rem) 0;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(135deg, #3a0a10, var(--c-primary-dark));
+
+  p {
+    margin: 0;
+  }
+}
+
+.footer {
+  padding: 1.5rem 0;
+  color: #fff;
+  background: var(--c-primary-dark);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 2rem;
+  }
+
+  &__copy {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+}

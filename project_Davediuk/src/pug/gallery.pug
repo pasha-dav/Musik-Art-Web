@@ -1,0 +1,26 @@
+extends layout.pug
+
+block vars
+  - var active = 'gallery'
+  - var pageTitle = 'Дискографія'
+  - var pageDescription = 'Дискографія Kai Angel & 9mice: альбоми, EP та треки.'
+
+block content
+  section.page-head
+    .container
+      h1 Дискографія
+      p Релізи дуету та сольні роботи Kai Angel. Зображення — авторські абстрактні ілюстрації.
+  section.section
+    .container
+      -
+        var items = [
+          {img: 'img/heavy-metal.png', alt: ' обкладинка з хромовими шипами', title: 'Heavy Metal', text: 'Спільний мініальбом Kai Angel та 9mice.', price: 'EP'},
+          {img: 'img/heavy-metal-2.png', alt: ' обкладинка у хромових кільцях', title: 'Heavy Metal 2', text: 'Перший спільний альбом: 21 трек, лейбл Viperr, вересень 2024.', price: 'Альбом'},
+          {img: 'img/marilyn-manson.png', alt: ' обкладинка з червоними діагоналями', title: 'Marilyn Manson', text: 'Реліз із дискографії дуету.', price: 'Реліз'},
+          {img: 'img/lipstick.png', alt: ' обкладинка з червоною смугою', title: 'Lipstick', text: 'Реліз із дискографії дуету.', price: 'Реліз'},
+          {img: 'img/shh-1.png', alt: ' обкладинка з хромовими крапками', title: 'Shh…', text: 'Альбом Kai Angel.', price: 'Альбом'},
+          {img: 'img/shh-2.png', alt: ' обкладинка з вертикальним знаком оклику', title: 'Shh!', text: 'Альбом Kai Angel.', price: 'Альбом'}
+        ]
+      .grid
+        each item in items
+          +card(item)

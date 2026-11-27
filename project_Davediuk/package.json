@@ -1,0 +1,26 @@
+{
+  "name": "project-davediuk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Багатосторінковий вебсайт музичного дуету Kai Angel & 9mice (Pug + SCSS + Gulp)",
+  "author": "Даведюк Павло, група 217",
+  "license": "MIT",
+  "scripts": {
+    "dev": "gulp dev",
+    "build": "gulp build"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "> 1%"
+  ],
+  "devDependencies": {
+    "browser-sync": "^3.0.2",
+    "gulp": "^4.0.2",
+    "gulp-autoprefixer": "^8.0.0",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-pug": "^5.0.0",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass": "^5.1.0",
+    "sass": "^1.77.0"
+  }
+}

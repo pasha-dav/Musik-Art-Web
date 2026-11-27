@@ -1,0 +1,26 @@
+mixin card(item)
+  article.card
+    .card__media
+      img.card__img(src=item.img alt=item.alt width="400" height="300" loading="lazy")
+    .card__body
+      h3.card__title= item.title
+      p.card__text= item.text
+      if item.price
+        p.card__price= item.price
+
+mixin nav-item(href, label, isActive)
+  li.nav__item
+    a.nav__link(href=href class={'is-active': isActive} aria-current=(isActive ? 'page' : false))= label
+
+mixin form-field(id, label, type, opts = {})
+  .field
+    label.field__label(for=id class={'field__label--required': opts.required})= label
+    if type === 'textarea'
+      textarea.field__input(id=id name=id rows="5" required=opts.required minlength=opts.minlength placeholder=opts.placeholder)
+    else if type === 'select'
+      select.field__input(id=id name=id required=opts.required)
+        option(value="") Оберіть із переліку
+        each opt in opts.options
+          option(value=opt)= opt
+    else
+      input.field__input(id=id name=id type=type required=opts.required pattern=opts.pattern title=opts.title placeholder=opts.placeholder accept=opts.accept)

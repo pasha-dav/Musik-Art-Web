@@ -1,0 +1,51 @@
+$color-primary: #d5dae2;
+$color-primary-dark: #0a0a0c;
+$color-accent: #e5192d;
+$color-bg: #0e0e11;
+$color-surface: #18181c;
+$color-text: #e9ebef;
+$color-muted: #9ca1ab;
+$color-border: #2d2d33;
+$font-base: 'Segoe UI', Roboto, Arial, sans-serif;
+$font-heading: 'Arial Black', Impact, 'Segoe UI', sans-serif;
+$radius: 10px;
+$transition-time: 0.3s;
+$anim-duration: 0.9s;
+$header-height-sm: 6.5rem;
+$header-height-lg: 4.5rem;
+$container-width: 1200px;
+$breakpoints: (sm: 480px, md: 768px, lg: 1024px);
+$spacers: (1: 0.5rem, 2: 1rem, 3: 2rem);
+
+// Світла тема (для користувачів із prefers-color-scheme: light)
+$light-primary: #a30f1d;
+$light-bg: #f1f2f4;
+$light-surface: #ffffff;
+$light-text: #14151a;
+$light-muted: #555a64;
+$light-border: #d4d7de;
+
+// CSS-змінні в :root (темна тема за замовчуванням)
+:root {
+  --c-primary: #{$color-primary};
+  --c-primary-dark: #{$color-primary-dark};
+  --c-accent: #{$color-accent};
+  --c-bg: #{$color-bg};
+  --c-surface: #{$color-surface};
+  --c-text: #{$color-text};
+  --c-muted: #{$color-muted};
+  --c-border: #{$color-border};
+  --font-base: #{$font-base};
+  --font-heading: #{$font-heading};
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --c-primary: #{$light-primary};
+    --c-bg: #{$light-bg};
+    --c-surface: #{$light-surface};
+    --c-text: #{$light-text};
+    --c-muted: #{$light-muted};
+    --c-border: #{$light-border};
+  }
+}
